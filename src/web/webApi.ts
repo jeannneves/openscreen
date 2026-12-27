@@ -242,7 +242,7 @@ const api = {
 		message: "The browser cannot open folders. Check your downloads folder.",
 	}),
 	saveDiagnostic: async (payload: unknown) => {
-		download(new Blob([JSON.stringify(payload, null, 2)]), "openscreen-diagnostic.json");
+		download(new Blob([JSON.stringify(payload, null, 2)]), "screenly-diagnostic.json");
 		return { success: true };
 	},
 	openExternalUrl: async (url: string) => {

@@ -21,7 +21,8 @@ import { focusRing, primaryButton } from "./styles";
 import { useRecordings } from "./useRecordings";
 
 const RECENT_COUNT = 6;
-const LOGO = getAssetPath("openscreen.png");
+const LOGO = getAssetPath("screenly-logo.svg");
+const SYMBOL = getAssetPath("screenly-symbol.svg");
 const LOCALES = getAvailableLocales();
 
 type Section = "home" | "library";
@@ -87,10 +88,8 @@ export function HomePage() {
 		<div className="flex min-h-screen flex-col bg-[#0a0b0d] text-white md:flex-row">
 			<aside className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/[0.07] bg-[#0e0f12] p-3 md:sticky md:top-0 md:h-screen md:w-60 md:flex-col md:flex-nowrap md:items-stretch md:gap-0 md:border-b-0 md:border-r md:p-4">
 				<div className="flex items-center gap-2.5 md:px-1 md:pb-6 md:pt-1">
-					<img src={LOGO} alt="" className="size-8" />
-					<span className="hidden text-[15px] font-semibold tracking-tight min-[420px]:inline">
-						OpenScreen
-					</span>
+					<img src={LOGO} alt="Screenly" className="hidden h-10 min-[420px]:block" />
+					<img src={SYMBOL} alt="Screenly" className="size-8 min-[420px]:hidden" />
 				</div>
 				<nav aria-label={s.mainMenu} className="ml-auto flex gap-1 md:ml-0 md:flex-col">
 					<NavItem icon={House} label={s.home} active={isHome} onClick={() => setSection("home")} />

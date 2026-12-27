@@ -13,7 +13,7 @@ const en = {
 	heroText: "Pick a tab, a window or the whole screen. When you stop, it opens in the editor.",
 	record: "Record screen",
 	openEditor: "Open editor",
-	unsupported: "This browser cannot record the screen. Open OpenScreen in Chrome on a computer.",
+	unsupported: "This browser cannot record the screen. Open Screenly in Chrome on a computer.",
 	systemAudio: "System audio",
 	systemAudioHint:
 		'Also turn on "share audio" in the browser dialog. It works best when you share a Chrome tab.',
@@ -63,7 +63,7 @@ const ptBR: WebStrings = {
 	heroText: "Escolha uma aba, uma janela ou a tela inteira. Ao parar, a gravação abre no editor.",
 	record: "Gravar tela",
 	openEditor: "Abrir editor",
-	unsupported: "Este navegador não grava a tela. Abra o OpenScreen no Chrome em um computador.",
+	unsupported: "Este navegador não grava a tela. Abra o Screenly no Chrome em um computador.",
 	systemAudio: "Áudio do sistema",
 	systemAudioHint:
 		'Ative também "compartilhar áudio" na janela do navegador. Funciona melhor ao compartilhar uma aba do Chrome.',

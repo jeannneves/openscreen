@@ -24,7 +24,7 @@ async function render() {
 		]);
 		installWebApi();
 		Root = WebApp;
-		document.title = "OpenScreen Web";
+		document.title = "Screenly";
 	}
 
 	ReactDOM.createRoot(document.getElementById("root")!).render(

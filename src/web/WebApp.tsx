@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ShortcutsProvider } from "@/contexts/ShortcutsContext";
 import { loadAllCustomFonts } from "@/lib/customFonts";
-import { RecordPage } from "./RecordPage";
+import { HomePage } from "./HomePage";
 import { WEB_VIEW_EVENT, type WebView } from "./webApi";
 
 const VideoEditor = lazy(() => import("@/components/video-editor/VideoEditor"));
@@ -14,7 +14,7 @@ const ShortcutsConfigDialog = lazy(() =>
 );
 
 export function WebApp() {
-	const [view, setView] = useState<WebView>("record");
+	const [view, setView] = useState<WebView>("home");
 
 	useEffect(() => {
 		const onView = (event: Event) => setView((event as CustomEvent<WebView>).detail);
@@ -25,8 +25,8 @@ export function WebApp() {
 
 	return (
 		<TooltipProvider>
-			{view === "record" ? (
-				<RecordPage />
+			{view === "home" ? (
+				<HomePage />
 			) : (
 				<ShortcutsProvider>
 					<Suspense fallback={<div className="h-screen bg-[#09090b]" />}>

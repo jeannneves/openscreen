@@ -1,5 +1,5 @@
 import type { Span } from "dnd-timeline";
-import { FolderOpen, Languages, Save, Video } from "lucide-react";
+import { FolderOpen, House, Languages, Save, Video } from "lucide-react";
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { toast } from "sonner";
@@ -67,6 +67,7 @@ import {
 	getNativeAspectRatioValue,
 	isPortraitAspectRatio,
 } from "@/utils/aspectRatioUtils";
+import { useWebStrings } from "@/web/strings";
 import { EditorEmptyState } from "./EditorEmptyState";
 import { ExportDialog } from "./ExportDialog";
 import {
@@ -2204,6 +2205,7 @@ export default function VideoEditor() {
 	}, [handleExport]);
 
 	const isWeb = Boolean(window.electronAPI.isWeb);
+	const web = useWebStrings();
 
 	const handleCancelExport = useCallback(() => {
 		if (exporterRef.current) {
@@ -2394,8 +2396,10 @@ export default function VideoEditor() {
 					style={{ WebkitAppRegion: "no-drag" } as CSSProperties}
 				>
 					<DialogHeader>
-						<DialogTitle>{t("newRecording.title")}</DialogTitle>
-						<DialogDescription>{t("newRecording.description")}</DialogDescription>
+						<DialogTitle>{isWeb ? web.backToHome : t("newRecording.title")}</DialogTitle>
+						<DialogDescription>
+							{isWeb ? web.leaveText : t("newRecording.description")}
+						</DialogDescription>
 					</DialogHeader>
 					<DialogFooter>
 						<button
@@ -2522,11 +2526,15 @@ export default function VideoEditor() {
 					</div>
 					<button
 						type="button"
-						onClick={() => setShowNewRecordingDialog(true)}
+						onClick={() => {
+							// Nothing to lose in the browser build: go straight back.
+							if (isWeb && !hasUnsavedChanges) void handleNewRecordingConfirm();
+							else setShowNewRecordingDialog(true);
+						}}
 						className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.08] transition-all duration-150 text-[11px] font-medium"
 					>
-						<Video size={14} />
-						{t("newRecording.title")}
+						{isWeb ? <House size={14} /> : <Video size={14} />}
+						{isWeb ? web.backToHome : t("newRecording.title")}
 					</button>
 					{!isWeb && (
 						<button

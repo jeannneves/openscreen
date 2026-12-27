@@ -1,11 +1,14 @@
 // Browser implementation of the `window.electronAPI` surface provided by the
 // Electron preload. "File paths" on the web are blob: URLs; nothing is uploaded.
+
+import { toast } from "sonner";
 import type { RecordingSession, StoreRecordedSessionInput } from "@/lib/recordingSession";
 import { NATIVE_BRIDGE_VERSION, type NativeBridgeRequest } from "@/native/contracts";
-import { saveLastRecording } from "./recordingStore";
+import { saveRecording } from "./recordingStore";
+import { webStrings } from "./strings";
 
 export const WEB_VIEW_EVENT = "openscreen:view";
-export type WebView = "record" | "editor";
+export type WebView = "home" | "editor";
 
 const SHORTCUTS_KEY = "openscreen-web-shortcuts";
 const PROJECTS_UNSUPPORTED = "Project files are not available in the web version yet.";
@@ -145,7 +148,12 @@ const api = {
 	setCountdownOverlayValue: async () => undefined,
 	hideCountdownOverlay: async () => undefined,
 
-	storeRecordedSession: async ({ screen, webcam, createdAt }: StoreRecordedSessionInput) => {
+	storeRecordedSession: async ({
+		screen,
+		webcam,
+		createdAt,
+		durationMs,
+	}: StoreRecordedSessionInput) => {
 		const type = "video/webm";
 		const stored = {
 			screen: new Blob([screen.videoData], { type }),
@@ -153,9 +161,14 @@ const api = {
 			createdAt: createdAt ?? Date.now(),
 		};
 		setSession(toSession(stored.screen, stored.webcam, stored.createdAt));
-		await saveLastRecording(stored).catch((error) => {
-			console.warn("Could not keep a local copy of the recording:", error);
-		});
+		try {
+			await saveRecording(stored, durationMs);
+			// Ask the browser not to evict the library when disk space runs low.
+			void navigator.storage?.persist?.().catch(() => undefined);
+		} catch (error) {
+			console.error("Could not add the recording to the library:", error);
+			toast.error(webStrings(document.documentElement.lang).saveFailed, { duration: 10_000 });
+		}
 		return { success: true, session: currentSession, path: currentSession?.screenVideoPath };
 	},
 	setCurrentRecordingSession: async (session: RecordingSession | null) => {
@@ -172,7 +185,7 @@ const api = {
 	switchToEditor: async () => showView("editor"),
 	startNewRecording: async () => {
 		setSession(null);
-		showView("record");
+		showView("home");
 		return { success: true };
 	},
 

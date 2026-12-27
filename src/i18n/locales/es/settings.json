@@ -61,6 +61,7 @@
 		"on": "activado"
 	},
 	"background": {
+		"none": "Sin fondo",
 		"title": "Fondo",
 		"image": "Imagen",
 		"color": "Color",
@@ -100,6 +101,7 @@
 		"loop": "Repetir GIF"
 	},
 	"project": {
+		"saveVideo": "Guardar video (MP4)",
 		"save": "Guardar proyecto",
 		"load": "Cargar proyecto",
 		"new": "Nuevo proyecto"

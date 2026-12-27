@@ -59,6 +59,7 @@
 		"padding": "Espaçamento"
 	},
 	"background": {
+		"none": "Sem fundo",
 		"title": "Fundo",
 		"image": "Imagem",
 		"color": "Cor",
@@ -98,6 +99,7 @@
 		"loop": "Loop no GIF"
 	},
 	"project": {
+		"saveVideo": "Salvar vídeo (MP4)",
 		"save": "Salvar Projeto",
 		"load": "Carregar Projeto"
 	},

@@ -61,6 +61,7 @@
 		"on": "bật"
 	},
 	"background": {
+		"none": "Không có nền",
 		"title": "Nền",
 		"image": "Hình ảnh",
 		"color": "Màu sắc",
@@ -100,6 +101,7 @@
 		"loop": "Lặp lại GIF"
 	},
 	"project": {
+		"saveVideo": "Lưu video (MP4)",
 		"save": "Lưu dự án",
 		"load": "Tải dự án",
 		"new": "Dự án mới"

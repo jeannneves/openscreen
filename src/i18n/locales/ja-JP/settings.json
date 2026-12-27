@@ -61,6 +61,7 @@
 		"on": "オン"
 	},
 	"background": {
+		"none": "背景なし",
 		"title": "背景",
 		"image": "画像",
 		"color": "色",
@@ -100,6 +101,7 @@
 		"loop": "GIF をループする"
 	},
 	"project": {
+		"saveVideo": "動画を保存 (MP4)",
 		"save": "プロジェクトを保存",
 		"load": "プロジェクトを読み込む",
 		"new": "新規プロジェクト"

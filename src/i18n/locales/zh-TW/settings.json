@@ -62,6 +62,7 @@
 		"on": "開"
 	},
 	"background": {
+		"none": "無背景",
 		"title": "背景",
 		"image": "圖片",
 		"color": "顏色",
@@ -101,6 +102,7 @@
 		"loop": "循環 GIF"
 	},
 	"project": {
+		"saveVideo": "儲存影片 (MP4)",
 		"save": "儲存專案",
 		"load": "載入專案",
 		"new": "新增專案"

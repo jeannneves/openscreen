@@ -277,6 +277,7 @@ interface SettingsPanelProps {
 	onBorderRadiusCommit?: () => void;
 	padding?: number;
 	onPaddingChange?: (padding: number) => void;
+	onToggleNoBackground?: (enabled: boolean) => void;
 	onPaddingCommit?: () => void;
 	cropRegion?: CropRegion;
 	onCropChange?: (region: CropRegion) => void;
@@ -418,6 +419,7 @@ export function SettingsPanel({
 	onBorderRadiusCommit,
 	padding = DEFAULT_EDITOR_LAYOUT_SETTINGS.padding,
 	onPaddingChange,
+	onToggleNoBackground,
 	onPaddingCommit,
 	cropRegion,
 	onCropChange,
@@ -490,6 +492,8 @@ export function SettingsPanel({
 	const sourceDimensions = formatSourceDimensions(videoElement, cropRegion);
 	// Resolved URLs are for DOM rendering only. We persist the canonical
 	// `/wallpapers/wallpaperN.jpg` form from WALLPAPER_PATHS, never the file:// URL.
+	const noBackground =
+		padding === 0 && borderRadius === 0 && shadowIntensity === 0 && aspectRatio === "native";
 	const wallpaperPreviewUrls = useMemo(() => WALLPAPER_PATHS.map(resolveImageWallpaperUrl), []);
 	// Built-in "Default" plus each bundled theme. Thumbnails use the theme's arrow asset;
 	// the persisted value is the theme id.
@@ -1704,6 +1708,14 @@ export function SettingsPanel({
 										</div>
 									</AccordionTrigger>
 									<AccordionContent className="pb-3">
+										<Button
+											onClick={() => onToggleNoBackground?.(!noBackground)}
+											aria-pressed={noBackground}
+											variant="outline"
+											className={`mb-2 w-full h-7 text-[10px] border-white/10 transition-all hover:bg-[#34B27B] hover:text-white ${noBackground ? "bg-[#34B27B] text-white" : "bg-white/5 text-slate-200"}`}
+										>
+											{t("background.none")}
+										</Button>
 										<Tabs defaultValue="image" className="w-full">
 											<TabsList className="mb-2 bg-white/5 border border-white/5 p-0.5 w-full grid grid-cols-3 h-7 rounded-lg">
 												<TabsTrigger

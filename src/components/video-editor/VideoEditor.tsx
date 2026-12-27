@@ -71,6 +71,7 @@ import { EditorEmptyState } from "./EditorEmptyState";
 import { ExportDialog } from "./ExportDialog";
 import {
 	DEFAULT_CURSOR_SETTINGS,
+	DEFAULT_EDITOR_LAYOUT_SETTINGS,
 	DEFAULT_EXPORT_SETTINGS,
 	DEFAULT_GIF_SETTINGS,
 	DEFAULT_SOURCE_DIMENSIONS,
@@ -2192,6 +2193,18 @@ export default function VideoEditor() {
 		handleExport,
 	]);
 
+	// Web build: project files do not work there, so the header button saves the video.
+	const handleSaveVideo = useCallback(() => {
+		setExportFormat("mp4");
+		setExportQuality("good");
+		setShowExportDialog(true);
+		setExportError(null);
+		setExportedFilePath(null);
+		handleExport({ format: "mp4", quality: "good" });
+	}, [handleExport]);
+
+	const isWeb = Boolean(window.electronAPI.isWeb);
+
 	const handleCancelExport = useCallback(() => {
 		if (exporterRef.current) {
 			exporterRef.current.cancel();
@@ -2515,21 +2528,24 @@ export default function VideoEditor() {
 						<Video size={14} />
 						{t("newRecording.title")}
 					</button>
+					{!isWeb && (
+						<button
+							type="button"
+							onClick={handleLoadProject}
+							className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.08] transition-all duration-150 text-[11px] font-medium"
+						>
+							<FolderOpen size={14} />
+							{ts("project.load")}
+						</button>
+					)}
 					<button
 						type="button"
-						onClick={handleLoadProject}
-						className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.08] transition-all duration-150 text-[11px] font-medium"
-					>
-						<FolderOpen size={14} />
-						{ts("project.load")}
-					</button>
-					<button
-						type="button"
-						onClick={handleSaveProject}
+						onClick={isWeb ? handleSaveVideo : handleSaveProject}
+						disabled={isWeb && (!videoPath || isExporting)}
 						className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-white/50 hover:text-white/90 hover:bg-white/[0.08] transition-all duration-150 text-[11px] font-medium"
 					>
 						<Save size={14} />
-						{ts("project.save")}
+						{isWeb ? ts("project.saveVideo") : ts("project.save")}
 					</button>
 				</div>
 			</div>
@@ -2728,6 +2744,21 @@ export default function VideoEditor() {
 										padding={padding}
 										onPaddingChange={(v) => updateState({ padding: v })}
 										onPaddingCommit={commitState}
+										onToggleNoBackground={(enabled) =>
+											pushState(
+												enabled
+													? {
+															padding: 0,
+															borderRadius: 0,
+															shadowIntensity: 0,
+															aspectRatio: "native",
+														}
+													: {
+															padding: DEFAULT_EDITOR_LAYOUT_SETTINGS.padding,
+															aspectRatio: DEFAULT_EDITOR_LAYOUT_SETTINGS.aspectRatio,
+														},
+											)
+										}
 										cropRegion={cropRegion}
 										onCropChange={(r) => pushState({ cropRegion: r })}
 										aspectRatio={aspectRatio}

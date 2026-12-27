@@ -61,6 +61,7 @@
 		"padding": "여백"
 	},
 	"background": {
+		"none": "배경 없음",
 		"title": "배경",
 		"image": "이미지",
 		"color": "색상",
@@ -100,6 +101,7 @@
 		"loop": "GIF 반복"
 	},
 	"project": {
+		"saveVideo": "동영상 저장 (MP4)",
 		"save": "프로젝트 저장",
 		"load": "프로젝트 불러오기",
 		"new": "새 프로젝트"

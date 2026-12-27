@@ -61,6 +61,7 @@
 		"on": "açık"
 	},
 	"background": {
+		"none": "Arka plan yok",
 		"title": "Arka Plan",
 		"image": "Görüntü",
 		"color": "Renk",
@@ -100,6 +101,7 @@
 		"loop": "GIF Döngüsü"
 	},
 	"project": {
+		"saveVideo": "Videoyu kaydet (MP4)",
 		"save": "Projeyi Kaydet",
 		"load": "Proje Yükle",
 		"new": "Yeni Proje"

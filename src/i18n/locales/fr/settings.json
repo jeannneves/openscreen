@@ -61,6 +61,7 @@
 		"on": "activé"
 	},
 	"background": {
+		"none": "Sans arrière-plan",
 		"title": "Arrière-plan",
 		"image": "Image",
 		"color": "Couleur",
@@ -100,6 +101,7 @@
 		"loop": "GIF en boucle"
 	},
 	"project": {
+		"saveVideo": "Enregistrer la vidéo (MP4)",
 		"save": "Enregistrer le projet",
 		"load": "Charger un projet",
 		"new": "Nouveau projet"

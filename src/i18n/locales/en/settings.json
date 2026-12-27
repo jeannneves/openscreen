@@ -62,6 +62,7 @@
 		"padding": "Padding"
 	},
 	"background": {
+		"none": "No background",
 		"title": "Background",
 		"image": "Image",
 		"color": "Color",
@@ -101,6 +102,7 @@
 		"loop": "Loop GIF"
 	},
 	"project": {
+		"saveVideo": "Save video (MP4)",
 		"save": "Save Project",
 		"load": "Load Project",
 		"new": "New Project"

@@ -146,6 +146,10 @@ function encodePathSegments(pathname: string, keepWindowsDrive = false): string 
 }
 
 export function toFileUrl(filePath: string): string {
+	// The web build uses blob: URLs as paths; they are already loadable.
+	if (filePath.startsWith("blob:")) {
+		return filePath;
+	}
 	const normalized = filePath.replace(/\\/g, "/");
 	if (normalized.match(/^[a-zA-Z]:/)) {
 		return `file:///${encodePathSegments(normalized, true)}`;

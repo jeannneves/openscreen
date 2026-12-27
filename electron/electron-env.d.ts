@@ -62,6 +62,8 @@ interface Window {
 			error?: string;
 		}>;
 		assetBaseUrl: string;
+		/** Set only by the browser build (src/web/webApi.ts). */
+		isWeb?: boolean;
 		storeRecordedVideo: (
 			videoData: ArrayBuffer,
 			fileName: string,

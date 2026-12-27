@@ -1154,7 +1154,7 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 			let screenMediaStream: MediaStream;
 			const platform = await window.electronAPI.getPlatform();
 
-			if (platform === "win32") {
+			if (platform === "win32" || window.electronAPI.isWeb) {
 				// getDisplayMedia + setDisplayMediaRequestHandler (main.ts) supplies the
 				// pre-selected source. Editable cursor mode excludes the system cursor so
 				// the editor can render a replacement; system mode bakes it into the video.
@@ -1166,7 +1166,15 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 						frameRate: { ideal: TARGET_FRAME_RATE },
 					} as MediaTrackConstraints,
 					audio: systemAudioEnabled,
+					...(window.electronAPI.isWeb ? { systemAudio: "include" } : {}),
 				} as DisplayMediaStreamOptions);
+				if (
+					window.electronAPI.isWeb &&
+					systemAudioEnabled &&
+					screenMediaStream.getAudioTracks().length === 0
+				) {
+					toast.error(t("recording.systemAudioUnavailable"));
+				}
 			} else {
 				const videoConstraints = {
 					mandatory: {
@@ -1273,6 +1281,10 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 				throw new Error("Video track is not available.");
 			}
 			stream.current.addTrack(videoTrack);
+			if (window.electronAPI.isWeb) {
+				// The browser's own "Stop sharing" button ends only the video track.
+				videoTrack.addEventListener("ended", () => stopRecording.current(), { once: true });
+			}
 
 			const systemAudioTrack = screenMediaStream.getAudioTracks()[0];
 			const micAudioTrack = microphoneStream.current?.getAudioTracks()[0];
@@ -1532,6 +1544,12 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 
 		if (countdownActive) {
 			cancelCountdown();
+			return;
+		}
+
+		// Browsers only open the screen picker straight from a click, so no countdown there.
+		if (window.electronAPI.isWeb) {
+			void startRecording();
 			return;
 		}
 

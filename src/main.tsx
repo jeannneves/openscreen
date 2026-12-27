@@ -15,10 +15,25 @@ if (
 	document.getElementById("root")?.style.setProperty("background", "transparent");
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-	<React.StrictMode>
-		<I18nProvider>
-			<App />
-		</I18nProvider>
-	</React.StrictMode>,
-);
+async function render() {
+	let Root = App;
+	if (import.meta.env.MODE === "web") {
+		const [{ installWebApi }, { WebApp }] = await Promise.all([
+			import("./web/webApi"),
+			import("./web/WebApp"),
+		]);
+		installWebApi();
+		Root = WebApp;
+		document.title = "OpenScreen Web";
+	}
+
+	ReactDOM.createRoot(document.getElementById("root")!).render(
+		<React.StrictMode>
+			<I18nProvider>
+				<Root />
+			</I18nProvider>
+		</React.StrictMode>,
+	);
+}
+
+void render();

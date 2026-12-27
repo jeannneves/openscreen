@@ -4,26 +4,28 @@ import { defineConfig } from "vite";
 import electron from "vite-plugin-electron/simple";
 
 // https://vitejs.dev/config/
-export default defineConfig({
+// `--mode web` builds the browser version, without the Electron main/preload bundles.
+export default defineConfig(({ mode }) => ({
 	plugins: [
 		react(),
-		electron({
-			main: {
-				entry: "electron/main.ts",
-				onstart({ startup }) {
-					const env = { ...process.env };
-					delete env.ELECTRON_RUN_AS_NODE;
-					return startup(["."], { env });
+		mode !== "web" &&
+			electron({
+				main: {
+					entry: "electron/main.ts",
+					onstart({ startup }) {
+						const env = { ...process.env };
+						delete env.ELECTRON_RUN_AS_NODE;
+						return startup(["."], { env });
+					},
+					vite: {
+						build: {},
+					},
 				},
-				vite: {
-					build: {},
+				preload: {
+					input: path.join(__dirname, "electron/preload.ts"),
 				},
-			},
-			preload: {
-				input: path.join(__dirname, "electron/preload.ts"),
-			},
-			renderer: process.env.NODE_ENV === "test" ? undefined : {},
-		}),
+				renderer: process.env.NODE_ENV === "test" ? undefined : {},
+			}),
 	],
 	resolve: {
 		alias: {
@@ -71,4 +73,4 @@ export default defineConfig({
 		},
 		chunkSizeWarningLimit: 1000,
 	},
-});
+}));

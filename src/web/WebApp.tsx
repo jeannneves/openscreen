@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ShortcutsProvider } from "@/contexts/ShortcutsContext";
 import { loadAllCustomFonts } from "@/lib/customFonts";
+import { AuthGate } from "./AuthGate";
 import { HomePage } from "./HomePage";
 import { WEB_VIEW_EVENT, type WebView } from "./webApi";
 
@@ -25,16 +26,18 @@ export function WebApp() {
 
 	return (
 		<TooltipProvider>
-			{view === "home" ? (
-				<HomePage />
-			) : (
-				<ShortcutsProvider>
-					<Suspense fallback={<div className="h-screen bg-[#09090b]" />}>
-						<VideoEditor />
-						<ShortcutsConfigDialog />
-					</Suspense>
-				</ShortcutsProvider>
-			)}
+			<AuthGate>
+				{view === "home" ? (
+					<HomePage />
+				) : (
+					<ShortcutsProvider>
+						<Suspense fallback={<div className="h-screen bg-[#09090b]" />}>
+							<VideoEditor />
+							<ShortcutsConfigDialog />
+						</Suspense>
+					</ShortcutsProvider>
+				)}
+			</AuthGate>
 			<Toaster theme="dark" />
 		</TooltipProvider>
 	);

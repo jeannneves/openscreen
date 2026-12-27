@@ -10,7 +10,7 @@ import { useWebStrings } from "./strings";
 import { focusRing, primaryButton, secondaryButton } from "./styles";
 import { showView } from "./webApi";
 
-const STAGE_WALLPAPER = getAssetPath("wallpapers/wallpaper12.jpg");
+export const STAGE_WALLPAPER = getAssetPath("wallpapers/wallpaper12.jpg");
 
 type Recorder = ReturnType<typeof useScreenRecorder>;
 
